@@ -1,0 +1,20 @@
+[
+  {"q": "Can I pay for the pass in instalments?", "want": ["help#1.0"]},
+  {"q": "I want my money back after four days", "want": ["help#1.0"]},
+  {"q": "What happens if I arrive late?", "want": ["help#2.0"]},
+  {"q": "Can I still come in twenty minutes after the start?", "want": ["help#2.0"]},
+  {"q": "How do I cancel a visit?", "want": ["help#3.0"]},
+  {"q": "I am sick today, do I lose my visit?", "want": ["help#3.0"]},
+  {"q": "I lost my gift voucher", "want": ["help#4.0"]},
+  {"q": "When does a voucher expire?", "want": ["help#4.0"]},
+  {"q": "Switch from morning to evening timings", "want": ["help#5.0"]},
+  {"q": "Can I change my slot?", "want": ["help#5.0"]},
+  {"q": "I have never done this before", "want": ["help#6.0"]},
+  {"q": "Do you lend equipment to a beginner?", "want": ["help#6.0"]},
+  {"q": "Are you open on Diwali?", "want": ["help#7.0"]},
+  {"q": "Is the studio shut on public holidays?", "want": ["help#7.0"]},
+  {"q": "What should I wear?", "want": ["help#8.0"]},
+  {"q": "Where can I lock up my bag?", "want": ["help#8.0"]},
+  {"q": "What time does the front desk close?", "want": ["help#9.0"]},
+  {"q": "Can I message you on WhatsApp?", "want": ["help#9.0"]}
+]

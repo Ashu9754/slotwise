@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: slotwise
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: slotwise
+    volumes:
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U slotwise"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql+psycopg://slotwise:local-only@db:5432/slotwise
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  data:
