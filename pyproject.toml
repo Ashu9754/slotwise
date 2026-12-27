@@ -9,6 +9,7 @@ description = "Companion project for AI-Powered Product Engineering"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",
+    "numpy>=2",
     "uvicorn>=0.30",
     "sqlalchemy>=2.0",
     "pydantic>=2.7",
