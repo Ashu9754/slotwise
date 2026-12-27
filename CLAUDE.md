@@ -19,3 +19,5 @@ SQLite in tests.
 - SQLite ignores `FOR UPDATE`. The last-place race test runs only with
   `TEST_POSTGRES_URL` set. Run it after touching `bookings.py` or `payments.py`.
 - Never edit an applied migration. Write a new one.
+- If `deploy/.env` exists, this is a server. Do not edit code here. Update with
+  `deploy/update.sh`, and never show the contents of `deploy/.env`.

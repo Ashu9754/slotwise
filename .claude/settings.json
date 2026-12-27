@@ -7,7 +7,12 @@
       "Bash(git diff *)"
     ],
     "ask": ["Bash(git push *)"],
-    "deny": ["Read(./.env)", "Read(./secrets/**)"]
+    "deny": [
+      "Read(./.env)",
+      "Read(./deploy/.env)",
+      "Read(./secrets/**)",
+      "Bash(docker compose down *)"
+    ]
   },
   "hooks": {
     "PreToolUse": [
@@ -21,7 +26,7 @@
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "python -m ruff check . 1>&2 || exit 2" }
+          { "type": "command", "command": "bash .claude/hooks/lint.sh" }
         ]
       }
     ]

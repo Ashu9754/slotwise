@@ -15,8 +15,22 @@ uvicorn app.main:create_app --factory --reload
 Open http://localhost:8000. The browser test needs Node 22+ and Chrome:
 `node e2e/check-in.mjs`.
 
+## On your own server
+
+`deploy/` contains what a server with Docker needs: Caddy with HTTPS, the
+application and PostgreSQL. The book explains each step in the chapter
+*Your own server, run from Claude Desktop*.
+
+```bash
+bash prepare-server.sh                   # once, as root, on a fresh Ubuntu
+./deploy/make-env.sh app.example.com     # writes deploy/.env
+./deploy/update.sh                       # first start, and every new version
+./deploy/backup.sh                       # save the database
+```
+
 This is teaching code. Before you serve customers, replace the small sign-in
-module with a mature library, and add database migrations (see the chapters on architecture and deployment).
+module with a mature library, and add database migrations (see the
+chapters on architecture and deployment).
 
 ## Use
 

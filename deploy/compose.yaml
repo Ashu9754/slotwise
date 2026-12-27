@@ -1,0 +1,42 @@
+name: slotwise
+services:
+  web:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      DOMAIN: ${DOMAIN:?set it in deploy/.env}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+
+  api:
+    build: ..
+    image: slotwise:${VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://slotwise:${DB_PASSWORD}@db:5432/slotwise
+      SESSION_SECRET: ${SESSION_SECRET:?set it in deploy/.env}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?set it in deploy/.env}
+
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: slotwise
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set it in deploy/.env}
+      POSTGRES_DB: slotwise
+    volumes:
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U slotwise"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  data:
+  certificates:

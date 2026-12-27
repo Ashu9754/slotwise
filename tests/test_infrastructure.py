@@ -1,13 +1,16 @@
 from datetime import timedelta
 
 import pytest
+from sqlalchemy import select
 
 from app.config import Settings
+from app.db import Base, make_engine, make_session_factory
 from app.errors import Invalid, Unauthenticated
 from app.jobs import MAX_ATTEMPTS, run_due_jobs
-from app.models import OutboxMessage, now
+from app.models import Membership, OutboxMessage, User, now
 from app.security import hash_password, read_token, sign_token, verify_password
 from app.services.uploads import MAX_BYTES, check_upload
+from app.setup import first_owner
 from app.webhooks import verify_signature
 
 
@@ -76,3 +79,16 @@ def test_webhook_signature():
             verify_signature(sent_body, stamp, signature, secret,
                              clock=lambda now=time: now)
 # endregion
+
+
+def test_first_owner_is_created_once():
+    engine = make_engine("sqlite://")
+    Base.metadata.create_all(engine)
+    sessions = make_session_factory(engine)
+    with sessions.begin() as session:
+        first_owner(session, "Lotus Studio", "Owner@Lotus.test", "a-long-password")
+    with sessions() as session:
+        assert session.scalar(select(User.email)) == "owner@lotus.test"
+        assert session.scalar(select(Membership.role)) == "owner"
+        with pytest.raises(SystemExit):
+            first_owner(session, "Second", "x@y.test", "another-password")
