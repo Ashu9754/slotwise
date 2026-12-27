@@ -28,6 +28,10 @@ bash prepare-server.sh                   # once, as root, on a fresh Ubuntu
 ./deploy/backup.sh                       # save the database
 ```
 
+The scripts do not depend on Python. For a product in another technology, copy
+`deploy/`, bring your own Dockerfile with a health check, and adapt the port in
+the Caddyfile, the database image and the dump command.
+
 This is teaching code. Before you serve customers, replace the small sign-in
 module with a mature library, and add database migrations (see the
 chapters on architecture and deployment).

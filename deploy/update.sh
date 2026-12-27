@@ -11,19 +11,23 @@ export VERSION
 docker compose build api
 
 # Try the new version beside the old one, which keeps running
-if ! docker compose run --rm --no-deps -T api \
-    python -c "from app.main import create_app; create_app()"; then
-  echo "$VERSION does not start. Nothing was changed." >&2
+trial=$(docker compose run --detach --no-deps api)
+trap 'docker rm --force "$trial" >/dev/null' EXIT
+for _ in $(seq 30); do
+  state=$(docker inspect "$trial" \
+    --format '{{.State.Status}}, {{.State.Health.Status}}')
+  [ "$state" = "running, starting" ] || break
+  sleep 2
+done
+if [ "$state" != "running, healthy" ]; then
+  docker logs --tail 30 "$trial"
+  echo "$VERSION did not become healthy ($state). Nothing was changed." >&2
   exit 1
 fi
 
-if docker compose up -d --wait --wait-timeout 60; then
-  echo "live: $VERSION (before: ${old:-nothing})"
-  exit 0
+if ! docker compose up -d --wait --wait-timeout 60; then
+  [ -z "$old" ] || VERSION=$old docker compose up -d --wait
+  echo "$VERSION failed. Running again: ${old:-nothing}" >&2
+  exit 1
 fi
-docker compose logs --tail 30 api
-if [ -n "$old" ]; then
-  VERSION=$old docker compose up -d --wait
-  echo "$VERSION is not healthy. $old is running again." >&2
-fi
-exit 1
+echo "live: $VERSION (before: ${old:-nothing})"
