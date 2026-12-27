@@ -16,7 +16,7 @@ Open http://localhost:8000. The browser test needs Node 22+ and Chrome:
 `node e2e/check-in.mjs`.
 
 This is teaching code. Before you serve customers, replace the small sign-in
-module with a mature library, and add database migrations (Chapters 8 and 29).
+module with a mature library, and add database migrations (see the chapters on architecture and deployment).
 
 ## Use
 
