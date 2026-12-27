@@ -1,6 +1,6 @@
 # Slotwise
 
-The example project of *AI-Powered Product Engineering* by Ashish Jayswal: booking
+The example project of *AI Product Engineering* by Ashish Jayswal: booking
 software for any business with a limited number of places.
 
 ```bash

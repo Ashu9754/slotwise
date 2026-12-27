@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "slotwise"
 version = "1.0.0"
-description = "Companion project for AI-Powered Product Engineering"
+description = "Companion project for AI Product Engineering"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",
